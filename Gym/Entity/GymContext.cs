@@ -5,10 +5,11 @@ namespace Gym.Entity
 {
     public class GymContext: DbContext
     {
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymContext(DbContextOptions<GymContext>options):base(options) 
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=Gym;Trusted_Connection=True;TrustServerCertificate=True");
+
         }
+    
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
@@ -17,7 +18,7 @@ namespace Gym.Entity
         public DbSet<Trainer> Trainers { get; set; }
         public DbSet<Plan> Plans { get; set; }
         public DbSet<Session> Sessions { get; set; }
-        DbSet<Membership> memberships {  get; set; }
+        public DbSet<Membership> memberships {  get; set; }
       
     
     }
