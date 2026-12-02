@@ -1,9 +1,11 @@
-﻿@using Gym.Entity
-@using Gym.ViewModels
+﻿
 @model EditPlanViewModel
 @{
     ViewData["Title"] = "Edit Plan";
 }
+
+
+
 <div class="page-head">
     <div>
         <h1 class="page-title">Edit plan</h1>
@@ -46,3 +48,6 @@
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
 </form>
+@section scripts {
+    <partial name="_ValidationScriptsPartial"/>
+}
