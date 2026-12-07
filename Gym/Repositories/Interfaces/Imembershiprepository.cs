@@ -3,8 +3,8 @@ using System.Linq.Expressions;
 
 namespace Gym.Repositories.Interfaces
 {
-    public interface Imembershiprepository
+    public interface Imembershiprepository:IGenericRepository<Membership>
     {
-        Task<bool>AnyAsync(Expression<Func<Membership,bool >>predicate,CancellationToken ct=default);
+        Task<IEnumerable<Membership>> GetAllMembershipsWithMembersAndPlans(Expression<Func<Membership,bool>>?predicate=null,CancellationToken ct = default);
     }
 }

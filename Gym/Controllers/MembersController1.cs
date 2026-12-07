@@ -54,5 +54,63 @@ namespace Gym.Controllers
             }
             
         }
+        [HttpGet]
+        public async Task<IActionResult>Edit(int id,CancellationToken ct=default)
+        {
+           var member=await _memberService.GetMembertoUpdate(id,ct);
+            if (member == null)
+            {
+                TempData["ErrorMessage"] = "Member Not Found";
+                return RedirectToAction("Index");
+            }
+            return View(member);
+        }
+        [HttpPost]
+        public async Task<IActionResult>Edit(int id,Updatememberviewmodl updatememberviewmodl,CancellationToken ct = default)
+        {
+            if (!ModelState.IsValid) return View (updatememberviewmodl);
+            var res=await _memberService.UpdateMemberAsync(id,updatememberviewmodl, ct);
+            if (res == false)
+            {
+                ModelState.AddModelError(string.Empty, "Updated is faild!!");
+                return View(updatememberviewmodl);
+            }
+            else
+            {
+                TempData["Success message"] = "Updated is Successfully";
+                return RedirectToAction(nameof(Details), new {id=id});
+            }
+        }
+
+        [HttpGet]
+        public async Task<IActionResult>Delete(int id,CancellationToken ct=default)
+        {
+            var member = await _memberService.GetMemberDetailsAsync(id, ct);
+            if (member == null)
+            {
+                TempData["ErrorMessage"] = "Member not found";
+                return RedirectToAction("Index");
+            }
+            return View(member);
+
+                   
+        }
+        [HttpPost]
+        [ActionName("Delete")]
+        public async Task<IActionResult>DeleteConfirmation(int id,CancellationToken ct=default)
+        {
+            var res = await _memberService.DeleteMemberAsync(id, ct);
+            if (res)
+            {
+                TempData["SuccessMessage"] = "Delete is Successfully";
+                return RedirectToAction("Index");
+            }
+            else
+            {
+                TempData["ErrorMessage"] = "Delete is Faild!!";
+                return RedirectToAction("Index");
+            }
+
+        }
     }
 }

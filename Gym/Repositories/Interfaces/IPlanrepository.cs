@@ -2,11 +2,9 @@
 
 namespace Gym.Repositories.Interfaces
 {
-    public interface IPlanrepository
+    public interface IPlanrepository:IGenericRepository<Plan>
     {
-        Task<IEnumerable<Plan>> Getall(CancellationToken ct = default);
-        Task<Plan?> GetById(int id, CancellationToken ct = default);
-        Task <int> UpdateAsync(CancellationToken ct = default);
+        
       
     }
 }

@@ -13,7 +13,7 @@ namespace Gym.Entity
 
         public Plan Plan { get; set; }
         [NotMapped]
-        public string Status => StartDate > DateTime.Now ? "Expired" : EndDate > DateTime.Now ? "Active" : "Expired";
+        public string Status => StartDate > DateTime.Now ? "Upcoming" : EndDate > DateTime.Now ? "Active" : "Expired";
 
     }
 }

@@ -4,12 +4,17 @@ using Gym.Repositories.Interfaces;
 using Gym.Servicies.Classes;
 using Gym.Servicies.Interfaces;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.Extensions.Options;
+using AutoMapper;
+using Gym.Profiles;
+using Gym.DataSeeding;
+
 
 namespace Gym
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -18,10 +23,17 @@ namespace Gym
             builder.Services.AddScoped<IPlanrepository, Planrepository>();
             builder.Services.AddScoped<Imembershiprepository, Membershiprepository>();
             builder.Services.AddScoped<IMemberRepository,MemberRepository> ();
+            builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
 
 
             builder.Services.AddScoped<IPlanService,PlanService>();
             builder.Services.AddScoped<IMemberService,MemberService>();
+            builder.Services.AddScoped<ITrainerService, TrainerService>();
+            builder.Services.AddScoped<IMembershipsService, MembershipsService>();
+            builder.Services.AddAutoMapper(Options =>
+            {
+                Options.AddProfile(new MappingProfile());
+            });
             builder.Services.AddDbContext<GymContext>(option=>
             {
                 option.UseSqlServer(builder.Configuration.GetConnectionString("Defualtconnection"));
@@ -29,6 +41,7 @@ namespace Gym
 
             var app = builder.Build();
 
+           await app.MigrationAndSeedData();
             // Configure the HTTP request pipeline.
             if (!app.Environment.IsDevelopment())
             {

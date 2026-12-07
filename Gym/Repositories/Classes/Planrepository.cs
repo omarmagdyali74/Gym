@@ -5,28 +5,14 @@ using System.Drawing.Text;
 
 namespace Gym.Repositories.Classes
 {
-    public class Planrepository : IPlanrepository
+    public class Planrepository : GenericRepository<Plan> ,IPlanrepository
     {
         private readonly GymContext _context;
-        public Planrepository(GymContext context)
+        public Planrepository(GymContext context):base(context) 
         {
            _context = context;
         }
 
-        public async Task<IEnumerable<Plan>> Getall(CancellationToken ct = default)
-        {
-           return await _context.Plans.AsNoTracking().ToListAsync(ct);  
-        }
-
-        public async Task<Plan?> GetById(int id, CancellationToken ct = default)
-        {
-            return await _context.Plans.FindAsync(id, ct);
-        }
-
-        public async Task<int> UpdateAsync(CancellationToken ct = default)
-        {
-          return await _context.SaveChangesAsync(ct);
-          
-        }
+       
     }
 }

@@ -17,7 +17,7 @@ namespace Gym.Servicies.Classes
 
         async Task<IEnumerable<PlanViewModel>> IPlanService.GetallPlansAsync(CancellationToken ct)
         {
-            var plans = await _Planrepository.Getall(ct);
+            var plans = await _Planrepository.GetAllAsync(ct);
             //Mapping
 
             var planviewmodel = plans.Select(p => new PlanViewModel
@@ -37,7 +37,7 @@ namespace Gym.Servicies.Classes
 
        async Task<EditPlanViewModel?> IPlanService.GetallPlansBYIDAsync(int id, CancellationToken ct)
         {
-            var plan = await _Planrepository.GetById(id, ct);
+            var plan = await _Planrepository.GetBYIDAsync(id, ct);
             if (plan == null || !plan.IsActive) return null;
             
             var check = await _membershiprepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct);
@@ -56,7 +56,7 @@ namespace Gym.Servicies.Classes
 
         async Task<bool> IPlanService.togglestatus(int id, CancellationToken ct)
         {
-            var plan = await _Planrepository.GetById(id, ct);
+            var plan = await _Planrepository.GetBYIDAsync(id, ct);
             if (plan == null) return false;
 
             var check = await _membershiprepository.AnyAsync(m => m.PlanId == id && m.EndDate > DateTime.Now, ct);
@@ -72,7 +72,7 @@ namespace Gym.Servicies.Classes
 
         async Task<bool> IPlanService.updateplanAsync(int id, EditPlanViewModel plan, CancellationToken ct)
         {
-            var planfromDb = await _Planrepository.GetById(id, ct);
+            var planfromDb = await _Planrepository.GetBYIDAsync(id, ct);
             if (planfromDb == null || !planfromDb.IsActive)
             {
                 return false;
