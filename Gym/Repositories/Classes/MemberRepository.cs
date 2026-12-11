@@ -26,6 +26,16 @@ namespace Gym.Repositories.Classes
             
         }
 
-       
+        public async Task<Member?> GetMemberByIdWithCurrentOrUpcomingMembershipAsybc(int memberId,DateTime now ,CancellationToken ct = default)
+        {
+           return await _context.Members.AsNoTracking().Include(m => m.plans.Where(mp => mp.EndDate > now).OrderBy(mp => mp.StartDate).Take(1)).ThenInclude(mp => mp.Plan)
+                  .FirstOrDefaultAsync(m=>m.Id== memberId, ct);
+
+        }
+
+        public async Task<string?> GetPhoteAsync(int MemberId, CancellationToken ct = default)
+        {
+         return await _context.Members.AsNoTracking().Where(m => m.Id == MemberId).Select(m => m.Phote).FirstOrDefaultAsync();
+        }
     }
 }

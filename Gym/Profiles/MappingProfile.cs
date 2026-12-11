@@ -5,6 +5,7 @@ using Gym.Models;
 using Gym.ViewModels.Trainer;
 using System.Drawing.Text;
 using Gym.ViewModels.Memberships;
+using Gym.ViewModels.Session;
 
 namespace Gym.Profiles
 
@@ -24,6 +25,8 @@ namespace Gym.Profiles
             //Mapping Membership
             MapMemberShip();
 
+            //mapping sessions
+            MapSession();
 
         }
         private void MapMember()
@@ -92,6 +95,15 @@ namespace Gym.Profiles
                  .ForMember(d => d.MemberName, opt => opt.MapFrom(s => s.Member.Name))
                  .ForMember(d => d.PlanName, opt => opt.MapFrom(s => s.Plan.Name));
 
+
+            CreateMap<Member, MembersSelectViewModel>();
+            CreateMap<Plan, PlanSelectViewModel>();
+        }
+        private void MapSession()
+        {
+            CreateMap<Session, SessionViewModel>().ForMember(d => d.TrainerName, opt => opt.MapFrom(s => s.Trainer.Name));
+            CreateMap<Trainer, TrainerSelectViewModel>();
+            CreateMap<Session,SessionDetailsViewModel>().ForMember(d=>d.TrainerName,opt=>opt.MapFrom(s => s.Trainer.Name));
         }
 
     }

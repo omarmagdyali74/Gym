@@ -8,5 +8,7 @@ namespace Gym.Repositories.Interfaces
     {
        
         Task<Member>AnyMemberAsync(Expression<Func<Member,bool>> predicate, bool tracking = false, CancellationToken ct = default);
+        Task<Member?>GetMemberByIdWithCurrentOrUpcomingMembershipAsybc(int memberId,DateTime now,CancellationToken ct=default);
+        Task<string?> GetPhoteAsync(int MemberId, CancellationToken ct = default);
     }
 }

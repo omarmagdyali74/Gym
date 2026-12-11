@@ -11,5 +11,6 @@ namespace Gym.Servicies.Interfaces
         Task<bool>CreateMemberAsync(Creatememberviewmodel Createmember,CancellationToken ct=default);
         Task<bool>UpdateMemberAsync(int id ,Updatememberviewmodl member,CancellationToken ct=default);
         Task<bool>DeleteMemberAsync(int id,CancellationToken ct=default);
+        Task<string?>GetMemberPhotoAsync(int memberid,CancellationToken ct=default);
     }
 }
