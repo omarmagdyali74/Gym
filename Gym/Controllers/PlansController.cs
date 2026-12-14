@@ -1,14 +1,17 @@
 ﻿using AspNetCoreGeneratedDocument;
+using AutoMapper;
 using Gym.Entity;
 using Gym.Repositories.Classes;
 using Gym.Repositories.Interfaces;
 using Gym.Servicies.Interfaces;
 using Gym.ViewModels.Plan;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 
 namespace Gym.Controllers
 {
+    
     public class PlansController:Controller
     {
         private readonly IPlanService _planService;
@@ -16,6 +19,7 @@ namespace Gym.Controllers
         {
             _planService = planService;
         }
+        
         public async Task <IActionResult> Index(CancellationToken ct=default)
         {
            var planviewmodel=await _planService.GetallPlansAsync(ct);
@@ -25,6 +29,7 @@ namespace Gym.Controllers
 
 
         [HttpGet]
+        [Authorize(Roles ="SuperAdmin")]
         public async Task<IActionResult>Edit(int id,CancellationToken ct = default)
         {
           var planviewmodel=await _planService.GetallPlansBYIDAsync(id,ct);
@@ -40,7 +45,7 @@ namespace Gym.Controllers
 
         }
 
-
+        [Authorize(Roles = "SuperAdmin")]
         [ValidateAntiForgeryToken]
         [HttpPost]
         public async Task< IActionResult> Edit(int id,EditPlanViewModel plan,CancellationToken ct = default)
@@ -61,6 +66,7 @@ namespace Gym.Controllers
        
         }
 
+        [Authorize(Roles = "SuperAdmin")]
 
         [HttpPost]
         public async Task<IActionResult>Toggelstatus(int id,CancellationToken ct=default)

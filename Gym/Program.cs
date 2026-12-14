@@ -8,6 +8,9 @@ using Microsoft.Extensions.Options;
 using AutoMapper;
 using Gym.Profiles;
 using Gym.DataSeeding;
+using Gym.Entity.Identity;
+using Microsoft.AspNetCore.Identity;
+using Gym.EmailHelper;
 
 
 namespace Gym
@@ -32,7 +35,9 @@ namespace Gym
             builder.Services.AddScoped<ITrainerService, TrainerService>();
             builder.Services.AddScoped<IMembershipsService, MembershipsService>();
             builder.Services.AddScoped<ISessionService, SessionService>();
+            builder.Services.AddScoped<IAnalyticsService, AnalyticsService>();
             builder.Services.AddScoped<IAttachmentService, AttachmentService>();
+            builder.Services.AddScoped<IEmailService, EmailService>();
             builder.Services.AddAutoMapper(Options =>
             {
                 Options.AddProfile(new MappingProfile());
@@ -41,6 +46,16 @@ namespace Gym
             {
                 option.UseSqlServer(builder.Configuration.GetConnectionString("Defualtconnection"));
             });
+            builder.Services.AddIdentity<ApplicationUser, IdentityRole>(config =>
+            {
+                config.User.RequireUniqueEmail = true;
+                config.Password.RequiredLength = 6;
+                config.Lockout.MaxFailedAccessAttempts= 5;
+            })
+                   .AddEntityFrameworkStores<GymContext>().AddDefaultTokenProviders();
+            builder.Services.Configure<Mailsetting>(builder.Configuration.GetSection("MailSettings"));
+
+
 
             var app = builder.Build();
 
@@ -55,7 +70,7 @@ namespace Gym
 
             app.UseHttpsRedirection();
             app.UseRouting();
-
+            app.UseAuthentication();
             app.UseAuthorization();
 
             app.MapStaticAssets();

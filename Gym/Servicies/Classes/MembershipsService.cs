@@ -22,9 +22,9 @@ namespace Gym.Servicies.Classes
             _mapper = mapper;
         }
 
-        public async Task<bool> CancelMembershipAsync(int memberid, CancellationToken ct = default)
+        public async Task<bool> CancelMembershipAsync(int id, CancellationToken ct = default)
         {
-            var membership=await _membershipRepository.AnyMembershipAsync(mp=>mp.MemberId==memberid&&mp.EndDate>DateTime.Now);
+            var membership=await _membershipRepository.AnyMembershipAsync(mp=>mp.Id==id&&mp.EndDate>DateTime.Now);
             if(membership is null)return false;
             if (membership.StartDate > DateTime.Now)
             {

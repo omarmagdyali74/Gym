@@ -10,5 +10,6 @@ namespace Gym.Repositories.Interfaces
         Task<int> UpdateAsync(CancellationToken ct = default);
         Task<int> DeleteASync(TEntity entity, CancellationToken ct = default);
         Task<bool> AnyAsync(Expression<Func<TEntity, bool>> predicate, CancellationToken ct = default);
+        Task<int> CountAsync(Expression<Func<TEntity, bool>>? predicate, CancellationToken ct=default);
     }
 }

@@ -56,5 +56,10 @@ namespace Gym.Repositories.Classes
         {
             return await _gymContext.Set<TEntity>().AnyAsync(predicate, ct);
         }
+
+        public async Task<int> CountAsync(Expression<Func<TEntity, bool>>? predicate, CancellationToken ct = default)
+        {
+            return predicate is null ? await _gymContext.Set<TEntity>().CountAsync(ct) : await _gymContext.Set<TEntity>().CountAsync(predicate, ct);
+        }
     }
 }

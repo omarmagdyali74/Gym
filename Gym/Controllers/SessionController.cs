@@ -3,11 +3,14 @@ using Gym.Servicies.Classes;
 using Gym.Servicies.Interfaces;
 using Gym.ViewModels.Member;
 using Gym.ViewModels.Session;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Gym.Controllers
 {
+    [Authorize(Roles = "SuperAdmin")]
+
     public class SessionController : Controller
     {
         private readonly ISessionService _sessionService;
@@ -28,6 +31,8 @@ namespace Gym.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
+
         public async Task<IActionResult>Create(CreateSessionViewModel model,CancellationToken ct = default)
         {
             if (ModelState.IsValid)
@@ -72,6 +77,8 @@ namespace Gym.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
+
         public async Task<IActionResult>Edit(int id,EditSessionViewModel editSessionViewModel,CancellationToken ct = default)
         {
             if (!ModelState.IsValid)
@@ -105,6 +112,8 @@ namespace Gym.Controllers
             return View(res);
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
+
         public async Task<IActionResult> DeleteConfirmed(int id,CancellationToken ct=default)
         {
             var res=await _sessionService.DeleteSessionAsync(id, ct);

@@ -89,7 +89,7 @@ namespace Gym.Servicies.Classes
         {
             var member=await _memberRepository.AnyMemberAsync(m=>m.Id==id, true, ct);
             if (member is null) return false;
-            if(await _imembershiprepository.AnyAsync(m=>m.Id==id&&m.EndDate>DateTime.Now)) return false;
+            if(await _imembershiprepository.AnyAsync(m=>m.MemberId==id&&m.EndDate>DateTime.Now)) return false;
             var res= await _memberRepository.DeleteASync(member)>0;
             if(res&&member.Phote is not null)
             {

@@ -1,10 +1,12 @@
 ﻿using Gym.Servicies.Interfaces;
 using Gym.ViewModels.Member;
 using Gym.ViewModels.Trainer;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 
 namespace Gym.Controllers
 {
+        [Authorize(Roles ="SuperAdmin")]
     public class TrainerController : Controller
     {
         private readonly ITrainerService _trainerService;
@@ -27,7 +29,9 @@ namespace Gym.Controllers
         }
 
         [HttpPost]
-        
+        [ValidateAntiForgeryToken]
+
+
         public async Task<IActionResult>Create(CreateTrainerViewModel createTrainerViewModel ,CancellationToken ct = default)
         {
             if (!ModelState.IsValid)
@@ -70,6 +74,8 @@ namespace Gym.Controllers
 
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
+
         public async Task<IActionResult>Edit(int id,UpdateTrainerViewModel updateTrainerView, CancellationToken ct = default)
         {
             if(!ModelState.IsValid)
@@ -102,6 +108,8 @@ namespace Gym.Controllers
         }
 
         [HttpPost]
+        [ValidateAntiForgeryToken]
+
         [ActionName("Delete")]
         public async Task<IActionResult>DeleteConfirm(int id,CancellationToken ct = default)
         {

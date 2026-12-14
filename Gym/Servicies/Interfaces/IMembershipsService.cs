@@ -9,7 +9,7 @@ namespace Gym.Servicies.Interfaces
 
         Task<IEnumerable<MembersSelectViewModel>> GetMembersForDropDownAsync(CancellationToken ct = default);
         Task<bool> CreateMembershipAsync(CreateMembershipViewModel createMembershipView, CancellationToken ct = default);
-        Task<bool> CancelMembershipAsync(int memberid, CancellationToken ct = default);
+        Task<bool> CancelMembershipAsync(int id, CancellationToken ct = default);
 
     }
 }

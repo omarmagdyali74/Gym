@@ -1,10 +1,12 @@
 ﻿using Gym.Servicies.Interfaces;
 using Gym.ViewModels.Memberships;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
 
 namespace Gym.Controllers
 {
+    [Authorize]
     public class MemberShipController : Controller
     {
         private readonly IMembershipsService _membershipService;
@@ -26,6 +28,8 @@ namespace Gym.Controllers
             return View(new CreateMembershipViewModel() { MemberId=id??0,StartDate=DateTime.Today});
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
+
         public async Task <IActionResult> Create(CreateMembershipViewModel createMembershipView,CancellationToken ct = default)
         {
             if (ModelState.IsValid)
@@ -44,9 +48,11 @@ namespace Gym.Controllers
                 return View(createMembershipView);
         }
         [HttpPost]
-        public async Task<IActionResult>Cancel(int memberid,CancellationToken ct = default)
+        [ValidateAntiForgeryToken]
+
+        public async Task<IActionResult>Cancel(int id,CancellationToken ct = default)
         {
-           var res= await _membershipService.CancelMembershipAsync(memberid, ct);
+           var res= await _membershipService.CancelMembershipAsync(id, ct);
             if (res)
             {
                 TempData["SuccessMessage"] = "Membership Cancled";

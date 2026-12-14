@@ -1,10 +1,12 @@
 ﻿using Gym.Servicies.Interfaces;
 using Gym.ViewModels.Member;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Routing.Matching;
 
 namespace Gym.Controllers
 {
+    [Authorize]
     public class MembersController : Controller
     {
        private readonly IMemberService _memberService;
@@ -69,6 +71,8 @@ namespace Gym.Controllers
             return View(member);
         }
         [HttpPost]
+        [ValidateAntiForgeryToken]
+
         public async Task<IActionResult>Edit(int id,Updatememberviewmodl updatememberviewmodl,CancellationToken ct = default)
         {
             if (!ModelState.IsValid) return View (updatememberviewmodl);
@@ -98,6 +102,7 @@ namespace Gym.Controllers
 
                    
         }
+        [ValidateAntiForgeryToken]
         [HttpPost]
         [ActionName("Delete")]
         public async Task<IActionResult>DeleteConfirmation(int id,CancellationToken ct=default)
