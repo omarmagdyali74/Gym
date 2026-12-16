@@ -1,5 +1,4 @@
-﻿
-/* =========================================================
+﻿/* =========================================================
    Auth pages (Login, Forget / Reset password, Access denied)
    Used by Views/Shared/_AuthLayout.cshtml
    ========================================================= */
@@ -20,11 +19,11 @@
     flex-direction: column;
     justify-content: space-between;
     background: var(--route-navy-900);
-    background-image: radial-gradient(700px 320px at 100% 0%, rgba(61, 123, 224, .38), transparent 60%), linear-gradient(150deg, var(--route-navy-900), var(--route-navy));
+    background-image: radial-gradient(700px 320px at 100% 0%, rgba(249, 115, 22, .38), transparent 60%), linear-gradient(150deg, var(--route-navy-900), var(--route-navy));
 }
 
     .auth-side::after {
-        content: "ROUTE";
+        content: "FITZONE";
         position: absolute;
         right: -18px;
         bottom: -46px;
@@ -49,7 +48,7 @@
 }
 
 .auth-pitch p {
-    color: #b7c5df;
+    color: #d3c8c0;
     margin: 0 0 26px;
     max-width: 420px;
     line-height: 1.6;
@@ -64,7 +63,7 @@
         display: flex;
         align-items: center;
         gap: 12px;
-        color: #dfe7f5;
+        color: #eee7e2;
         font-weight: 600;
         font-size: 14.5px;
     }
@@ -80,7 +79,7 @@
     }
 
 .auth-foot {
-    color: #8fa3c7;
+    color: #ab9e95;
     font-size: 13px;
     display: flex;
     gap: 10px;

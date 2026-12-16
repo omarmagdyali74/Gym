@@ -1,36 +1,36 @@
 ﻿/* =========================================================
-   Route · Gym Management — design system
+   FitZone · Gym Management — design system
    White surfaces, navy titles with a short underline,
    light callouts with a navy left bar, dark navy panels.
    ========================================================= */
 
 :root {
-    --route-navy: #1e3a6b;
-    --route-navy-700: #2a4c86;
-    --route-navy-900: #132849;
-    --route-blue: #3d7be0;
-    --route-tint: #eef3fb;
-    --ink: #16213a;
-    --ink-2: #3a4660;
-    --muted: #68748c;
-    --line: #e3e8f0;
-    --line-2: #eef1f6;
-    --bg: #f5f7fb;
+    --route-navy: #26211e;
+    --route-navy-700: #3d3530;
+    --route-navy-900: #17120f;
+    --route-blue: #f97316;
+    --route-tint: #fff1e6;
+    --ink: #1f1a17;
+    --ink-2: #4a423d;
+    --muted: #786f69;
+    --line: #ece7e3;
+    --line-2: #f4f0ed;
+    --bg: #f9f7f5;
     --surface: #ffffff;
     --ok: #1a8f62;
     --ok-bg: #e5f5ee;
-    --info: #2f6fdb;
-    --info-bg: #e8f0fe;
-    --warn: #b86e00;
-    --warn-bg: #fff3dc;
-    --mute: #64708a;
-    --mute-bg: #eff2f6;
+    --info: #ea580c;
+    --info-bg: #ffedd5;
+    --warn: #a16207;
+    --warn-bg: #fef9c3;
+    --mute: #736b66;
+    --mute-bg: #f3f0ee;
     --danger: #cf3e3e;
     --danger-bg: #fdecec;
     --radius: 14px;
     --radius-sm: 10px;
-    --shadow-sm: 0 1px 2px rgba(19, 40, 73, .06);
-    --shadow: 0 1px 2px rgba(19, 40, 73, .05), 0 8px 24px -12px rgba(19, 40, 73, .18);
+    --shadow-sm: 0 1px 2px rgba(23, 18, 15, .06);
+    --shadow: 0 1px 2px rgba(23, 18, 15, .05), 0 8px 24px -12px rgba(23, 18, 15, .18);
     --sidebar-w: 256px;
     --font: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
@@ -73,7 +73,7 @@ a {
     inset: 0 auto 0 0;
     width: var(--sidebar-w);
     background: var(--route-navy-900);
-    color: #c9d4e8;
+    color: #ddd3cc;
     display: flex;
     flex-direction: column;
     z-index: 40;
@@ -124,7 +124,7 @@ a {
 
 .brand-sub {
     font-size: 12px;
-    color: #93a3c2;
+    color: #ab9f97;
     letter-spacing: .02em;
     margin-top: 3px;
 }
@@ -138,7 +138,7 @@ a {
     font-weight: 700;
     letter-spacing: .12em;
     text-transform: uppercase;
-    color: #6f80a3;
+    color: #8a7d74;
     padding: 0 10px 8px;
 }
 
@@ -149,7 +149,7 @@ a {
     padding: 10px 12px;
     margin-bottom: 2px;
     border-radius: 10px;
-    color: #c9d4e8;
+    color: #ddd3cc;
     font-weight: 600;
     font-size: 14.5px;
     position: relative;
@@ -159,7 +159,7 @@ a {
         font-size: 17px;
         width: 20px;
         text-align: center;
-        color: #8ea0c3;
+        color: #a89b92;
     }
 
     .nav-link-r:hover {
@@ -191,14 +191,14 @@ a {
     margin-top: auto;
     padding: 16px 22px 22px;
     font-size: 12px;
-    color: #6f80a3;
+    color: #8a7d74;
     border-top: 1px solid rgba(255, 255, 255, .07);
     display: flex;
     justify-content: space-between;
 }
 
 .track-chip {
-    color: #c9d4e8;
+    color: #ddd3cc;
     font-weight: 700;
 }
 
@@ -241,7 +241,7 @@ a {
         }
 
     .crumbs .sep {
-        color: #b6bfce;
+        color: #c4bcb6;
     }
 
     .crumbs .here {
@@ -423,7 +423,7 @@ a {
 
 .btn-r:focus-visible {
     outline: none;
-    box-shadow: 0 0 0 3px rgba(61, 123, 224, .35);
+    box-shadow: 0 0 0 3px rgba(249, 115, 22, .35);
 }
 
 .icon-btn {
@@ -515,7 +515,7 @@ a {
 
 .hero {
     background: var(--route-navy-900);
-    background-image: radial-gradient(600px 220px at 100% 0%, rgba(61, 123, 224, .35), transparent 60%), linear-gradient(135deg, var(--route-navy-900), var(--route-navy));
+    background-image: radial-gradient(600px 220px at 100% 0%, rgba(249, 115, 22, .35), transparent 60%), linear-gradient(135deg, var(--route-navy-900), var(--route-navy));
     color: #fff;
     border-radius: 18px;
     padding: 30px 32px;
@@ -530,7 +530,7 @@ a {
 }
 
     .hero::after {
-        content: "ROUTE";
+        content: "FITZONE";
         position: absolute;
         right: -10px;
         bottom: -34px;
@@ -549,7 +549,7 @@ a {
 
     .hero p {
         margin: 0;
-        color: #b7c5df;
+        color: #d3c8c0;
     }
 
 .hero-actions {
@@ -785,7 +785,7 @@ a {
             outline: none;
             border-color: var(--route-blue);
             background: #fff;
-            box-shadow: 0 0 0 3px rgba(61, 123, 224, .15);
+            box-shadow: 0 0 0 3px rgba(249, 115, 22, .15);
         }
 
 .tabs {
@@ -837,7 +837,7 @@ a {
         text-transform: uppercase;
         color: var(--muted);
         padding: 12px 20px;
-        background: #fafbfd;
+        background: #fcfbfa;
         border-bottom: 1px solid var(--line-2);
     }
 
@@ -854,7 +854,7 @@ a {
     }
 
     .table-r tbody tr:hover td {
-        background: #fafbfe;
+        background: #fcfbfa;
     }
 
     .table-r .actions {
@@ -1036,7 +1036,7 @@ a {
 }
 
     .plan-card.inactive {
-        background: #fbfcfd;
+        background: #fdfcfb;
     }
 
         .plan-card.inactive .plan-price, .plan-card.inactive .plan-name {
@@ -1235,7 +1235,7 @@ a {
 
 .panel-dark {
     background: var(--route-navy-900);
-    color: #dfe7f5;
+    color: #eee7e2;
     border-radius: var(--radius);
     padding: 22px 24px;
 }
@@ -1244,7 +1244,7 @@ a {
         font-size: 13px;
         letter-spacing: .1em;
         text-transform: uppercase;
-        color: #8fa3c7;
+        color: #ab9e95;
         margin: 0 0 14px;
         font-weight: 700;
     }
@@ -1265,7 +1265,7 @@ a {
     }
 
         .panel-dark .row-kv span:first-child {
-            color: #8fa3c7;
+            color: #ab9e95;
         }
 
         .panel-dark .row-kv span:last-child {
@@ -1325,7 +1325,7 @@ a {
 
 .input-r {
     width: 100%;
-    border: 1px solid #d8dfea;
+    border: 1px solid #e4ddd8;
     border-radius: 10px;
     padding: 10px 13px;
     font: inherit;
@@ -1338,7 +1338,7 @@ a {
     .input-r:focus {
         outline: none;
         border-color: var(--route-blue);
-        box-shadow: 0 0 0 3px rgba(61, 123, 224, .15);
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, .15);
     }
 
     .input-r[readonly] {
@@ -1390,7 +1390,7 @@ textarea.input-r {
     }
 
     .input-group-r .addon {
-        border: 1px solid #d8dfea;
+        border: 1px solid #e4ddd8;
         border-left: 0;
         border-radius: 0 10px 10px 0;
         background: var(--bg);
@@ -1423,7 +1423,7 @@ textarea.input-r {
         align-items: center;
         justify-content: center;
         gap: 8px;
-        border: 1px solid #d8dfea;
+        border: 1px solid #e4ddd8;
         border-radius: 10px;
         padding: 10px;
         font-weight: 700;
@@ -1440,18 +1440,18 @@ textarea.input-r {
     }
 
     .segmented input:focus-visible + span {
-        box-shadow: 0 0 0 3px rgba(61, 123, 224, .3);
+        box-shadow: 0 0 0 3px rgba(249, 115, 22, .3);
     }
 
 .photo-drop {
     display: flex;
     align-items: center;
     gap: 18px;
-    border: 1.5px dashed #c9d3e3;
+    border: 1.5px dashed #d9d2cc;
     border-radius: 12px;
     padding: 16px;
     cursor: pointer;
-    background: #fbfcfe;
+    background: #fdfcfb;
 }
 
     .photo-drop:hover {
@@ -1492,7 +1492,7 @@ textarea.input-r {
     justify-content: flex-end;
     gap: 10px;
     padding: 18px 24px;
-    background: #fafbfd;
+    background: #fcfbfa;
     border-top: 1px solid var(--line-2);
     border-radius: 0 0 var(--radius) var(--radius);
 }
@@ -1711,7 +1711,7 @@ textarea.input-r {
         display: block;
         position: fixed;
         inset: 0;
-        background: rgba(13, 29, 54, .45);
+        background: rgba(23, 18, 15, .45);
         z-index: 35;
     }
 

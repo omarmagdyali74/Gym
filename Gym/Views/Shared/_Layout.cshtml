@@ -6,8 +6,7 @@
 
     <!-- BACKEND: Everything outside <main class="content"> is the same on every page  -->
     <!-- BACKEND: Page title · Route Gym -->
-    <title>@ViewData["title"] · Route Gym</title>
-
+    <title>@ViewData["title"] · FitZone Gym</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -21,10 +20,14 @@
     <div class="app">
         <aside class="sidebar">
             <!-- BACKEND: Links  instead of .html files -->
-            <a class="brand" asp-controller="Home"asp-action="Index">
-                <span class="brand-mark">R</span>
+            <a class="brand" asp-controller="Home" asp-action="Index">
+                <span class="brand-mark">
+                    <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+                        <path d="M3 9v6M6.5 6v12M6.5 12h11M17.5 6v12M21 9v6" />
+                    </svg>
+                </span>
                 <span class="brand-text">
-                    <span class="brand-name">ROUTE</span>
+                    <span class="brand-name">FITZONE</span>
                     <span class="brand-sub">Gym Management</span>
                 </span>
             </a>
@@ -54,8 +57,8 @@
             </nav>
 
             <div class="sidebar-foot">
-                <span class="track-chip">.NET Track</span>
-                <span>Route Academy</span>
+                <span class="track-chip"><i class="bi bi-lightning-charge-fill"></i> Train Hard</span>
+                <span>Stay Strong</span>
             </div>
         </aside>
         <div class="scrim" data-nav-toggle></div>
@@ -89,7 +92,9 @@
 
 
             <!-- ==================== PAGE CONTENT: /Plan/Index ==================== -->
-            @RenderBody()
+            <main class="content">
+                @RenderBody()
+            </main>
 
     </div >
         

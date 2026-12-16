@@ -51,7 +51,7 @@ namespace Gym.Profiles
                 City = s.City,
                 Street = s.Street,
                 BuildingNumber = s.Buildingnumber
-            }));
+            })).ForMember(d => d.DateOfBirth, opt => opt.MapFrom(s => s.Dob));
         }
         private void MapTrainer()
         {

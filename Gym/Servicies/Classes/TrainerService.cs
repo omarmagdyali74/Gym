@@ -70,10 +70,12 @@ namespace Gym.Servicies.Classes
         }
         public async Task<bool> DeleteTrainerAsync(int id, CancellationToken ct = default)
         {
-            var trainer =await _trainerRepository.GetBYIDAsync(id, ct);
+            var trainer =await _trainerRepository.GetTrainerByIdWihtSession(id, ct);
             if (trainer is null) return false;
             if(trainer.sessions!=null && trainer.sessions.Any())return false;
             return await _trainerRepository.DeleteASync(trainer, ct)>0;
         }
+
+      
     }
 }

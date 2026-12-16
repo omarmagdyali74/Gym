@@ -6,6 +6,7 @@ namespace Gym.Repositories.Interfaces
 {
     public interface ITrainerRepository:IGenericRepository<Trainer>
     {
-       
+        Task<Trainer> GetTrainerByIdWihtSession(int id, CancellationToken ct = default);
+
     }
 }

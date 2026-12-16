@@ -14,6 +14,12 @@ namespace Gym.Repositories.Classes
         {
             _gymContext = gymContext;   
         }
-        
+
+       
+
+        public async Task<Trainer> GetTrainerByIdWihtSession(int id, CancellationToken ct = default)
+        {
+            return await _gymContext.Trainers.Include(t => t.sessions).FirstOrDefaultAsync(t => t.Id == id, ct);
+        }
     }
 }

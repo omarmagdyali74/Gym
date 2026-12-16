@@ -15,8 +15,9 @@
                 var css = Model.Membershipstatus switch
                 {
                     "Active" => "badge-ok",
-                    "Upcoming" => " badge-info",
-                    "Ongoing" => "badge-warn"
+                    "Upcoming" => "badge-info",
+                    "Ongoing" => "badge-warn",
+                    _ => "badge-mute"
                 };
                 <span class="badge-r @css">@Model.Membershipstatus</span>
             }

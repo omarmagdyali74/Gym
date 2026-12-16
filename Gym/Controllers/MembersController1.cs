@@ -121,9 +121,9 @@ namespace Gym.Controllers
 
         }
 
-        public async Task<IActionResult>Picture(int memberid,CancellationToken ct = default)
+        public async Task<IActionResult>Picture(int id,CancellationToken ct = default)
         {
-            var photo=await _memberService.GetMemberPhotoAsync(memberid, ct);
+            var photo=await _memberService.GetMemberPhotoAsync(id, ct);
             if (string.IsNullOrEmpty(photo)) return NotFound();
             var file = _attachmentService.GetFile(photo, "MembersPhotos");
             if (file is null) return NotFound();

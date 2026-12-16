@@ -5,7 +5,7 @@ namespace Gym.Servicies.Classes
     public class AttachmentService : IAttachmentService
     {
         private readonly long maxlength = 5 * 1024 * 1024;
-        private readonly string[] AllowedExtentions = [".png", "jpg", "jepg"];
+        private readonly string[] AllowedExtentions = [".png", ".jpg", ".jepg"];
         private readonly IWebHostEnvironment _environment;
 
         public AttachmentService(IWebHostEnvironment webHostEnvironment)
